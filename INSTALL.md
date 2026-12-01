@@ -2,12 +2,27 @@
 
 This package contains nine Markdown configuration files (one custom agent, two instruction files, six skills) plus this guide. It modernizes the original `secure-coding.agent.md` while keeping the same web application development scope. No scripts, additional agents, MCP servers, or external scanning tools are installed.
 
+## Package layout
+
+Extract the ZIP to a temporary folder. The archive contains this guide at its root and a `Secure Coding Agent` folder with the three configuration directories:
+
+```text
+Extracted ZIP/
+├── INSTALL.md
+└── Secure Coding Agent/
+    ├── agents/
+    ├── instructions/
+    └── skills/
+```
+
+The archive does **not** contain a `.github` directory. Copy the three configuration directories into the appropriate destination described below. Do not copy the enclosing `Secure Coding Agent` folder into the destination.
+
 ## Recommended: install per repository (Windows / VS Code)
 
-1. Extract the ZIP to a temporary folder. Inside it is a `.github` directory and this guide. Enable hidden items/file extensions in File Explorer if needed.
+1. Extract the ZIP if you have not already done so. Open the extracted `Secure Coding Agent` folder. Enable hidden items and file name extensions in File Explorer if needed.
 2. Open the root of your web application repository in VS Code (the folder containing your `.git` directory or project root). For example `C:\Projects\MyWebApp`.
-3. Copy the supplied `.github` directory into that root, merging it with any existing `.github` directory. Do not replace the entire existing `.github` directory or overwrite workflows or other customizations. Back up the old `secure-coding.agent.md` outside recognized agent folders before replacing it. Review any existing matching filenames before overwriting them.
-4. The final layout should be exactly as below. The guide is optional and may remain outside the repository. Keep all six `SKILL.md` filenames unchanged; their parent directory names distinguish them.
+3. Locate the `.github` directory in the repository root, or create it if absent. Copy the `agents`, `instructions`, and `skills` directories from the extracted `Secure Coding Agent` folder directly into `.github`. Merge with existing directories rather than replacing them. Do not overwrite workflows or unrelated customizations. Back up the old `secure-coding.agent.md` outside recognized agent folders before replacing it. Review any existing matching filenames before overwriting them.
+4. Confirm that all nine configuration files are installed at the paths shown below. Existing repository files and directories may also be present. The guide is optional and may remain outside the repository. Keep all six `SKILL.md` filenames unchanged; their parent directory names distinguish them.
 
 ```text
 C:\Projects\MyWebApp\
@@ -30,7 +45,7 @@ C:\Projects\MyWebApp\
 
 ## Alternative: install once for all projects (personal Copilot configuration)
 
-For the current Copilot harness, copy the **contents** of the supplied `.github` directory (the `agents`, `instructions`, and `skills` directories) into `%USERPROFILE%\.copilot\`. Do not copy the `.github` wrapper into `.copilot`.
+For the current Copilot harness, copy the `agents`, `instructions`, and `skills` directories from the extracted `Secure Coding Agent` folder directly into `%USERPROFILE%\.copilot\`. Create `.copilot` if it does not exist. Merge with existing directories, back up files being replaced outside recognized customization folders, and review matching filenames before overwriting them. Do not copy the enclosing `Secure Coding Agent` folder or create an additional `.github` directory inside `.copilot`.
 
 ```text
 %USERPROFILE%\.copilot\
@@ -64,7 +79,7 @@ Paste `%USERPROFILE%\.copilot` into File Explorer's address bar; create the fold
 
 3. Inspect the tool activity, not just the response. Confirm both policies and the relevant skill were accessed (or actually loaded into context); the response should address ownership, tenant boundaries, safe download behavior, and denied-path tests without modifying the repository.
 4. Test a small real development change in a disposable branch or test repository. Confirm it uses existing conventions, adds appropriate negative tests, runs available checks, and reports unverified controls honestly. Test a review-only request to confirm it does not edit files.
-5. If discovery fails, confirm `.github` is at the repository root, filenames have not acquired `.txt` extensions, skills retain their parent names, and the selected harness supports these formats. Inspect `Chat: Open Customizations`, reload, and retry. For personal installation verify the active harness's home location and read permissions.
+5. If discovery fails, confirm the installation paths match the appropriate tree above. For repository installation, `.github` must be at the repository root; for personal installation, use the active harness's supported personal configuration directory. Check that there is no extra `Secure Coding Agent` or nested `.github` wrapper, filenames have not acquired `.txt` extensions, skills retain their parent names, and the selected harness supports these formats. Inspect `Chat: Open Customizations`, reload, and retry. For personal installation verify the active harness's home location and read permissions.
 
 ## Reference documentation
 
@@ -75,4 +90,4 @@ Paste `%USERPROFILE%\.copilot` into File Explorer's address bar; create the fold
 - [OWASP Top 10:2025](https://top10.owasp.org/2025/)
 - [OWASP ASVS](https://asvs.owasp.org/)
 
-Configuration locations and aliases were checked against official documentation on 2026-11-26. This package was statically validated for layout, YAML parsing, and local links; actual Copilot activation and repository behavior have not been exercised here.
+The original package documents a check of configuration locations and aliases against official documentation on 2026-11-26, along with static validation of YAML and local links. This guide has been corrected to match the supplied ZIP directory structure. Actual Copilot activation and repository behavior have not been exercised here.
